@@ -62,7 +62,7 @@ namespace GameTracker
             string gamePlatform = value.ToLower();
 
             PlatformURL = gamePlatform == "pc" ? "pc.png"
-                : gamePlatform == "switch" ? "nintendo.png"
+                : gamePlatform == "switch" || gamePlatform == "nintendo" ? "nintendo.png"
                 : gamePlatform == "ps" || gamePlatform == "playstation" ? "playstation.png"
                 : gamePlatform == "xbox" ? "xbox.png"
                 : gamePlatform == "mobile" || gamePlatform == "phone" ? "mobile.png"

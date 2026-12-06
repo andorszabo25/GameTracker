@@ -19,7 +19,7 @@
                     <Label Text="{Binding AchievementStat}" FontSize="15" FontFamily="Montserrat"/>
                 </HorizontalStackLayout>
                 <Image Source="done.png" IsVisible="{Binding IsCompleted}" WidthRequest="20" HeightRequest="20" HorizontalOptions="Center" Grid.Row="3"/>
-                <Border Stroke="LightBlue" StrokeThickness="2" StrokeShape="RoundRectangle 15" Grid.Row="4">
+                <Border Stroke="LightBlue" StrokeThickness="2" StrokeShape="RoundRectangle 15" Grid.Row="4" Margin="5,5,5,20">
                     <ProgressBar HeightRequest="10" Progress="{Binding Progress}" ProgressColor="{Binding Progress, Converter={StaticResource AchievementsToColor}}" HorizontalOptions="Fill"/>
                 </Border>
             </Grid>
@@ -34,7 +34,7 @@
                 <Border Margin="0,30" Stroke="Blue" StrokeThickness="2" Padding="10" BackgroundColor="#90191970">
                     <Label Text="MOST PLAYED GAMES" TextColor="Cyan" FontSize="28" FontFamily="RajdhaniBold" HorizontalOptions="Center" Margin="15"/>
                 </Border>
-                <Border Margin="10,0" Stroke="LightBlue" StrokeThickness="3" StrokeShape="RoundRectangle, 30" Padding="10" BackgroundColor="#60191970">
+                <Border Margin="10" Stroke="LightBlue" StrokeThickness="3" StrokeShape="RoundRectangle, 30" Padding="10" BackgroundColor="#60191970">
                     <Grid RowDefinitions="*,*,*" HorizontalOptions="Fill" RowSpacing="40" Margin="10">
                         <VerticalStackLayout Grid.Row="0" Spacing="5" HorizontalOptions="Center" VerticalOptions="Center" IsVisible="{Binding IsGameVisible1}">
                             <Border Stroke="Cyan" StrokeThickness="2" MaximumWidthRequest="150" MaximumHeightRequest="200">
