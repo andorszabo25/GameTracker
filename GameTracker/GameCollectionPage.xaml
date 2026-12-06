@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GameTracker.GameCollectionPage"
+             Title="Game collection"
+             xmlns:local="clr-namespace:GameTracker"
+             x:DataType="local:GameCollectionPageViewModel">
+
+
+    <ContentPage.Resources>
+        <local:AchievementsColorConverter x:Key="AchievementsToColor"/>
+        <Style TargetType="Button" x:Key="commonButtonStyle">
+            <Setter Property="BackgroundColor" Value="DarkBlue"/>
+            <Setter Property="HorizontalOptions" Value="Center"/>
+            <Setter Property="WidthRequest" Value="150"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="FontFamily" Value="Montserrat"/>
+            <Setter Property="CornerRadius" Value="15"/>
+            <Setter Property="BorderColor" Value="RoyalBlue"/>
+            <Setter Property="BorderWidth" Value="2"/>
+            <Setter Property="Padding" Value="10"/>
+        </Style>
+        <Style TargetType="Label" x:Key="columnLabelTemplate">
+            <Setter Property="FontFamily" Value="RajdhaniBold"/>
+            <Setter Property="FontSize" Value="15"/>
+        </Style>
+        <DataTemplate x:Key="gameElementTemplate" x:DataType="local:Game">
+            <Border BackgroundColor="#802F4F4F" 
+                    Stroke="LightBlue" 
+                    StrokeThickness="2" 
+                    StrokeShape="RoundRectangle 12"
+                    Padding="5"
+                    Margin="5">
+                <Grid RowDefinitions="*,*,*,*,*,*,*,*,*" ColumnDefinitions="*,*" ColumnSpacing="10" RowSpacing="10" HorizontalOptions="Fill" VerticalOptions="Center">
+                    <Border Stroke="CadetBlue" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="0" WidthRequest="130" HeightRequest="180" HorizontalOptions="Center">
+                        <Image Source="{Binding ImageURL}" Aspect="AspectFill"/>
+                    </Border>
+                    <Label Text="{Binding Title}" FontSize="15" VerticalOptions="Center" FontAttributes="Bold" FontFamily="Montserrat" HorizontalOptions="Center" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="1"/>
+                    <Label Text="{Binding Genre}" FontSize="15" VerticalOptions="Center" FontAttributes="Italic" FontFamily="Montserrat" HorizontalOptions="Center" Grid.Column="0" Grid.Row="3"/>
+                    <Label Text="{Binding Description}" FontSize="10" VerticalOptions="Center" FontFamily="Montserrat" HorizontalOptions="Center" Grid.Column="1" Grid.Row="3"/>
+                    <Image Source="{Binding PlatformURL}" WidthRequest="40" HeightRequest="40" VerticalOptions="Center" HorizontalOptions="Center" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="2"/>
+                    <Label Text="{Binding PlayTime, StringFormat='{0} hrs'}" FontSize="14" VerticalOptions="Center" FontFamily="Montserrat" HorizontalOptions="Center" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="4"/>
+                    <HorizontalStackLayout Spacing="10" HorizontalOptions="Center" VerticalOptions="Center" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="5">
+                        <Image Source="achievement.png" WidthRequest="20" HeightRequest="20"/>
+                        <Label Text="{Binding AchievementStat}" FontSize="15" FontFamily="Montserrat"/>
+                    </HorizontalStackLayout>
+                    <Image Source="done.png" IsVisible="{Binding IsCompleted}" WidthRequest="20" HeightRequest="20" HorizontalOptions="Center" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="6"/>
+                    <Border Stroke="DarkCyan" StrokeThickness="3" StrokeShape="RoundRectangle 15" Margin="30,0" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="7">
+                        <ProgressBar HeightRequest="10" Progress="{Binding Progress}" ProgressColor="{Binding Progress, Converter={StaticResource AchievementsToColor}}" HorizontalOptions="Fill"/>
+                    </Border>
+                    <Button ImageSource="garbage_can.png" 
+                            WidthRequest="40"
+                            HeightRequest="40"
+                            BackgroundColor="Red"
+                            HorizontalOptions="Center"
+                            Command="{Binding Source={RelativeSource AncestorType={x:Type local:GameCollectionPageViewModel}}, Path=DeleteGameCommand}" 
+                            CommandParameter="{Binding .}"
+                            Grid.Column="0"
+                            Grid.ColumnSpan="2"
+                            Grid.Row="8"/>
+                  
+                </Grid>
+            </Border>
+        </DataTemplate>
+    </ContentPage.Resources>
+
+
+
+    <Grid>
+        <Image Source="background.jpg" Aspect="AspectFill"/>
+        <ScrollView>
+            <VerticalStackLayout Spacing="10">
+                <Border BackgroundColor="MidnightBlue" 
+                            Stroke="Cyan" 
+                            StrokeThickness="2" 
+                            StrokeShape="RoundRectangle 12"
+                            Padding="3"
+                            Margin="5">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                        <Image Source="search.png" WidthRequest="20" HeightRequest="20" VerticalOptions="Center"/>
+                        <Entry Grid.Column="1" 
+                                   Placeholder="Search games..."
+                                   PlaceholderColor="White"
+                                   Text="{Binding SearchText, Mode=TwoWay}"
+                                   TextColor="White"
+                                   FontFamily="Montserrat"
+                                   ClearButtonVisibility="WhileEditing"/>
+                    </Grid>
+                </Border>
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                    <Button Text="Add Game" 
+                                Style="{StaticResource commonButtonStyle}" 
+                                Command="{Binding AddGameCommand}"/>
+                    <Button Text="Edit" 
+                                Style="{StaticResource commonButtonStyle}" 
+                                Command="{Binding EditGameCommand}"/>
+                </HorizontalStackLayout>
+                <Button Text="Share Details" 
+                        Style="{StaticResource commonButtonStyle}"
+                        Command="{Binding ShareGameCommand}"
+                        HorizontalOptions="Center"/>
+                <CollectionView ItemsSource="{Binding Games}"
+                                    ItemTemplate="{StaticResource gameElementTemplate}"
+                                    SelectedItem="{Binding SelectedGame}"
+                                    SelectionMode="Single"
+                                    Margin="30"/>
+                
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

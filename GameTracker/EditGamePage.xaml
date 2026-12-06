@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GameTracker.EditGamePage"
+             Title="Edit Game"
+             xmlns:local="clr-namespace:GameTracker"
+             x:DataType="local:EditGamePageViewModel">
+
+    <ContentPage.Resources>
+        <Style TargetType="Label" x:Key="editLabelStyle">
+            <Setter Property="FontFamily" Value="Montserrat"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="FontSize" Value="25" />
+            <Setter Property="Margin" Value="10" />
+            <Setter Property="HorizontalOptions" Value="Center"/>
+        </Style>
+        <Style TargetType="Entry" x:Key="editEntryStyle">
+            <Setter Property="PlaceholderColor" Value="White"/>
+            <Setter Property="TextColor" Value="white"/>
+            <Setter Property="FontFamily" Value="Montserrat"/>
+        </Style>
+        <Style TargetType="Border" x:Key="entryBorderStyle">
+            <Setter Property="BackgroundColor" Value="DarkCyan"/>
+            <Setter Property="Stroke" Value="Cyan"/>
+            <Setter Property="StrokeThickness" Value="2"/>
+            <Setter Property="StrokeShape" Value="RoundRectangle 12"/>
+            <Setter Property="Padding" Value="3"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="WidthRequest" Value="250"/>
+        </Style>
+        <Style TargetType="Button" x:Key="commonButtonStyle">
+            <Setter Property="BackgroundColor" Value="DarkBlue"/>
+            <Setter Property="HorizontalOptions" Value="Center"/>
+            <Setter Property="WidthRequest" Value="150"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="FontFamily" Value="Montserrat"/>
+            <Setter Property="CornerRadius" Value="15"/>
+            <Setter Property="BorderColor" Value="RoyalBlue"/>
+            <Setter Property="BorderWidth" Value="2"/>
+            <Setter Property="Padding" Value="10"/>
+        </Style>
+    </ContentPage.Resources>
+
+
+    <Grid>
+        <Image Source="background.jpg" Aspect="AspectFill"/>
+        <ScrollView>
+            <VerticalStackLayout Spacing="15">
+                <Label Text="Title" Style="{StaticResource editLabelStyle}"/>
+                <Border Style="{StaticResource entryBorderStyle}">
+                    <Entry Text="{Binding EditedGame.Title}" Placeholder="Title" Style="{StaticResource editEntryStyle}"/>
+                </Border>
+                <Label Text="Genre" Style="{StaticResource editLabelStyle}"/>
+                <Border Style="{StaticResource entryBorderStyle}">
+                    <Entry Text="{Binding EditedGame.Genre}" Placeholder="Genre" Style="{StaticResource editEntryStyle}"/>
+                </Border>
+                <Label Text="Description" Style="{StaticResource editLabelStyle}"/>
+                <Border Style="{StaticResource entryBorderStyle}">
+                    <Entry Text="{Binding EditedGame.Description}" Placeholder="Description" Style="{StaticResource editEntryStyle}"/>
+                </Border>
+                <Label Text="Platform" Style="{StaticResource editLabelStyle}"/>
+                <Border Style="{StaticResource entryBorderStyle}">
+                    <Entry Text="{Binding EditedGame.Platform}" Placeholder="Platform" Style="{StaticResource editEntryStyle}"/>
+                </Border>
+                <Label Text="Play time" Style="{StaticResource editLabelStyle}"/>
+                <Border Style="{StaticResource entryBorderStyle}">
+                    <Entry Text="{Binding EditedGame.PlayTime}" Placeholder="Play time (hrs)" Style="{StaticResource editEntryStyle}"/>
+                </Border>
+                <Label Text="Completed Achievements" Style="{StaticResource editLabelStyle}"/>
+                <Border Style="{StaticResource entryBorderStyle}">
+                    <Entry Text="{Binding EditedGame.CompletedAchievements}" Style="{StaticResource editEntryStyle}"/>
+                </Border>
+                <Label Text="Game cover" Style="{StaticResource editLabelStyle}"/>
+                <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Button Text="Open image" Style="{StaticResource commonButtonStyle}" Command="{Binding OpenImageCommand}"/>
+                    <Button Text="Take photo" Style="{StaticResource commonButtonStyle}" Command="{Binding TakePhotoCommand}"/>
+                </HorizontalStackLayout>
+                <Image Source="{Binding EditedGame.ImageURL}" MaximumWidthRequest="500" MaximumHeightRequest="500"/>
+                <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Button Text="Save" Style="{StaticResource commonButtonStyle}" Command="{Binding SaveGameCommand}"/>
+                    <Button Text="Cancel" Style="{StaticResource commonButtonStyle}" Command="{Binding CancelEditCommand}"/>
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

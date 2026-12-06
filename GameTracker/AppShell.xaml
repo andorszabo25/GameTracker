@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="GameTracker.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:GameTracker"
+    Title="Game Tracker"
+    Shell.TabBarForegroundColor="#00D9FF"
+    Shell.TabBarUnselectedColor="#A5A5B8"
+    Shell.TabBarBackgroundColor="#17172B">
+
+    <Shell.TitleView>
+        <Label Text="{Binding Title, Source={RelativeSource AncestorType={x:Type Shell}}}"
+               FontFamily="RajdhaniBold"
+               FontSize="35"
+               TextColor="Cyan"
+               VerticalOptions="Center"/>
+    </Shell.TitleView>
+
+    <TabBar>
+        <Tab Title="Home">
+            <ShellContent
+                ContentTemplate="{DataTemplate local:MainPage}"
+                Route="MainPage"/>
+        </Tab>
+        <Tab Title="Game Collection">
+            <ShellContent 
+                ContentTemplate="{DataTemplate local:GameCollectionPage}"
+                Route="GameCollectionPage" />
+        </Tab>
+        <Tab Title="Statistics">
+            <ShellContent
+                ContentTemplate="{DataTemplate local:GameStatisticsPage}"
+                Route="GameStatisticsPage" />
+        </Tab>
+        <Tab Title="About">
+            <ShellContent 
+                ContentTemplate="{DataTemplate local:AboutPage}"
+                Route="AboutPage"/>
+        </Tab>
+    </TabBar>
+</Shell>

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GameTracker.ShareGamePage"
+             Title="ShareGamePage"
+             xmlns:local="clr-namespace:GameTracker"
+             x:DataType="local:ShareGamePageViewModel">
+
+    <ContentPage.Resources>
+        <Style TargetType="Button" x:Key="commonButtonStyle">
+            <Setter Property="BackgroundColor" Value="DarkBlue"/>
+            <Setter Property="HorizontalOptions" Value="Center"/>
+            <Setter Property="WidthRequest" Value="150"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="FontFamily" Value="Montserrat"/>
+            <Setter Property="CornerRadius" Value="15"/>
+            <Setter Property="BorderColor" Value="RoyalBlue"/>
+            <Setter Property="BorderWidth" Value="2"/>
+            <Setter Property="Padding" Value="10"/>
+        </Style>
+    </ContentPage.Resources>
+    
+    <Grid>
+        <Image Source="background.jpg" Aspect="AspectFill"/>
+        <ScrollView>
+            <VerticalStackLayout Spacing="10">
+                <Border BackgroundColor="#802F4F4F" 
+                        Stroke="LightBlue" 
+                        StrokeThickness="2" 
+                        StrokeShape="RoundRectangle 12"
+                        WidthRequest="300"
+                        Padding="5"
+                        Margin="5">
+                    <Grid RowDefinitions="*,*,*,*,*,*" ColumnDefinitions="*,*" ColumnSpacing="10" RowSpacing="10" HorizontalOptions="Fill" VerticalOptions="Center">
+                        <Image Source="{Binding GameToShare.ImageURL}" WidthRequest="100" HeightRequest="100" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="0" HorizontalOptions="Center"/>
+                        <Label Text="{Binding GameToShare.Title}" FontSize="15" VerticalOptions="Center" FontAttributes="Bold" FontFamily="Montserrat" HorizontalOptions="Center" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="1"/>
+                        <Label Text="{Binding GameToShare.Genre}" FontSize="15" VerticalOptions="Center" FontAttributes="Italic" FontFamily="Montserrat" HorizontalOptions="Center" Grid.Column="0" Grid.Row="3"/>
+                        <Label Text="{Binding GameToShare.Description}" FontSize="10" VerticalOptions="Center" FontFamily="Montserrat" HorizontalOptions="Center" Grid.Column="1" Grid.Row="3"/>
+                        <Image Source="{Binding GameToShare.PlatformURL}" WidthRequest="40" HeightRequest="40" VerticalOptions="Center" HorizontalOptions="Center" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="2"/>
+                        <Label Text="{Binding GameToShare.PlayTime, StringFormat='{0} hrs'}" FontSize="14" VerticalOptions="Center" FontFamily="Montserrat" HorizontalOptions="Center" Grid.Column="0" Grid.ColumnSpan="2" Grid.Row="4"/>
+                    </Grid>
+                </Border>
+                <Label Text="Details" 
+                       FontSize="25" 
+                       FontFamily="Montserrat" 
+                       FontAttributes="Bold" 
+                       HorizontalOptions="Center"
+                       Margin="20"/>
+                <Border BackgroundColor="MidnightBlue" 
+                        Stroke="Cyan" 
+                        StrokeThickness="2" 
+                        StrokeShape="RoundRectangle 12"
+                        WidthRequest="400"
+                        Padding="10"
+                        Margin="5">
+                    <Entry Text="{Binding ShareText}" 
+                           Placeholder="In-game stats, game review..."
+                           PlaceholderColor="White"
+                           TextColor="White"
+                           FontFamily="Montserrat"
+                           HorizontalOptions="Center"/>
+                </Border>
+                <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                    <Button Text="Share as text" 
+                            Style="{StaticResource commonButtonStyle}"
+                            Command="{Binding ShareDetailsTextCommand}"/>
+                    <Button Text="Share as file" 
+                            Style="{StaticResource commonButtonStyle}"
+                            Command="{Binding ShareDetailsFileCommand}"/>
+                </HorizontalStackLayout>
+                <Button Text="Cancel" 
+                        Style="{StaticResource commonButtonStyle}" 
+                        Command="{Binding CancelCommand}"
+                        HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

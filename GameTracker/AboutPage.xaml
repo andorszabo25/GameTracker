@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GameTracker.AboutPage"
+             Title="About">
+
+    <Grid>
+        <Image Source="background.jpg" Aspect="AspectFill"/>
+        <VerticalStackLayout>
+            <Label 
+                Text="Made in 2026 ©"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center" 
+                FontSize="30"
+                FontAttributes="Bold"
+                FontFamily="Montserrat"
+                Margin="0,100,0,0"/>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
